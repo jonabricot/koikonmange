@@ -1,0 +1,10 @@
+import { relations } from "drizzle-orm";
+import { integer, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+
+export const users = pgTable("users", {
+  id: uuid().defaultRandom().primaryKey(),
+  name: varchar({ length: 255 }),
+  email: varchar({ length: 255 }),
+  token: uuid().defaultRandom(),
+  createdAt: timestamp().defaultNow(),
+});
